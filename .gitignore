@@ -1,0 +1,14 @@
+/node_modules
+/.next/
+/out/
+/build
+/data/
+*.db
+*.db-journal
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts

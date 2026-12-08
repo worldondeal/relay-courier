@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ─── Relay Courier — Brutalist tokens (design-system/relay-courier/MASTER.md) ─── */
+@theme {
+  --color-paper: #f2f0e9;
+  --color-ink: #0b0b0c;
+  --color-blue: #2563eb;
+  --color-orange: #ea580c;
+  --color-acid: #d9ff00;
+  --color-white: #ffffff;
+  --color-mute: #5b6070;
+
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, "SF Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-acid);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 32px;
+  }
+}
+
+@layer components {
+  /* ─── Brutalist primitives: hard borders, hard shadows, 0 radius ─── */
+  .hard {
+  border: 3px solid var(--color-ink);
+  background: var(--color-white);
+}
+
+.hard-sm {
+  border: 2px solid var(--color-ink);
+}
+
+.shadow-hard {
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.shadow-hard-sm {
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 3px solid var(--color-ink);
+  background: var(--color-acid);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.8rem 1.4rem;
+  box-shadow: 5px 5px 0 var(--color-ink);
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+.btn-dark {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.btn-blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.input {
+  width: 100%;
+  border: 3px solid var(--color-ink);
+  background: var(--color-white);
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--color-ink);
+}
+
+.input::placeholder {
+  color: #8a8f9c;
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 var(--color-blue);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+/* status chips */
+.chip {
+  display: inline-block;
+  border: 2px solid var(--color-ink);
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--color-white);
+}
+}
+
+/* ─── Marquee ticker (pauseable, reduced-motion aware) ─── */
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: relay-marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes relay-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
